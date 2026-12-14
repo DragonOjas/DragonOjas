@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ojas (DragonOjas) — Founder of Dragon Studios · Portfolio</title>
+  <meta name="description"
+    content="Portfolio of Ojas (DragonOjas) — Class 9 Student Developer, Prompt Engineer, Intermediate Python Developer & Founder of Dragon Studios." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0A' stroke='%2327272A' stroke-width='2'/%3E%3Cpolygon points='32,14 50,32 32,50 14,32' stroke='%23FFFFFF' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* =========================================================
+       1. OLED BLACK + WARM WHITE + GEMINI BLUE DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --bg-canvas: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F2EDE4;
+      --text-primary: #09090B;
+      --text-muted: #52525B;
+      --text-dim: #71717A;
+      --border-hairline: rgba(10, 10, 12, 0.1);
+      --border-strong: rgba(66, 133, 244, 0.35);
+      --btn-bg: #09090B;
+      --btn-text: #FAF7F2;
+      --spotlight-color: rgba(66, 133, 244, 0.08);
+      --nav-bg: rgba(250, 247, 242, 0.86);
+    }
+
+    html.dark {
+      --bg-canvas: #000000;
+      --bg-card: #090A0E;
+      --bg-elevated: #11131A;
+      --text-primary: #F6F2EA;
+      --text-muted: #A6A096;
+      --text-dim: #736F68;
+      --border-hairline: rgba(168, 199, 250, 0.13);
+      --border-strong: rgba(96, 165, 250, 0.38);
+      --btn-bg: #F6F2EA;
+      --btn-text: #000000;
+      --spotlight-color: rgba(96, 165, 250, 0.12);
+      --nav-bg: rgba(0, 0, 0, 0.8);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film-Grain Texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Top Hairline Gemini-Blue Scroll Progress Beam */
+    #scrollBeam {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 70;
+      background: linear-gradient(90deg, #4285F4 0%, #A8C7FA 60%, #F6F2EA 100%);
+      box-shadow: 0 0 14px rgba(66, 133, 244, 0.75);
+      transition: width 0.06s linear;
+    }
+
+    /* Gemini Aurora Drift */
+    @keyframes auroraFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(24px, -18px) scale(1.08); opacity: 0.85; }
+    }
+
+    .gemini-aurora {
+      animation: auroraFloat 11s ease-in-out infinite;
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(18deg); opacity: 1; }
+    }
+
+    .gemini-sparkle {
+      display: inline-block;
+      color: #A8C7FA;
+      animation: sparklePulse 3.6s ease-in-out infinite;
+    }
+
+    /* OLED Surfaces */
+    .mono-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 rgba(246, 242, 234, 0.04);
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mono-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 0 rgba(168, 199, 250, 0.14), 0 18px 50px -22px rgba(66, 133, 244, 0.22);
+    }
+
+    .mono-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .mono-nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .btn-crisp {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-crisp:hover {
+      opacity: 0.94;
+      box-shadow: 0 0 24px -4px rgba(168, 199, 250, 0.38);
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .text-dim { color: var(--text-dim); }
+    .border-hairline { border-color: var(--border-hairline); }
+
+    /* =========================================================
+       2. TYPOGRAPHY, GEMINI SHIMMER & TYPING CURSOR
+       ========================================================= */
+    @keyframes geminiShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .editorial-italic {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      background: linear-gradient(120deg, #F6F2EA 0%, #A8C7FA 45%, #4285F4 75%, #F6F2EA 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: geminiShimmer 6s ease-in-out infinite;
+      padding-right: 0.08em;
+    }
+
+    html:not(.dark) .editorial-italic {
+      background: linear-gradient(120deg, #09090B 0%, #2563EB 50%, #09090B 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 0.85em;
+      margin-left: 5px;
+      vertical-align: -0.05em;
+      background: linear-gradient(180deg, #F6F2EA, #4285F4);
+      box-shadow: 0 0 12px rgba(66, 133, 244, 0.75);
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    /* =========================================================
+       3. MONOCHROME SPLIT-DOOR ENTRANCE
+       ========================================================= */
+    #doorSpacer {
+      height: 420px;
+    }
+
+    #doorGate {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: auto;
+    }
+
+    .door-sticky {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .door-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background-color: var(--bg-canvas);
+      will-change: transform;
+    }
+
+    .door-panel-left {
+      left: 0;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .door-panel-right {
+      right: 0;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .door-center-seal {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* =========================================================
+       4. SCROLL-DRIVEN LEFT-TO-RIGHT PROJECTS TRACK
+       ========================================================= */
+    #projects {
+      position: relative;
+      height: 260vh;
+    }
+
+    .projects-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 4.5rem;
+    }
+
+    .projects-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .projects-scroll-track {
+      display: flex;
+      width: max-content;
+      gap: 1.5rem;
+      padding: 1rem 2rem 1.5rem;
+      will-change: transform;
+    }
+
+    .project-slide-card {
+      width: 320px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .project-slide-card {
+        width: 390px;
+      }
+    }
+
+    #projects.is-grid-mode {
+      height: auto !important;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+
+    #projects.is-grid-mode .projects-sticky {
+      position: relative;
+      height: auto;
+      padding-top: 0;
+    }
+
+    /* =========================================================
+       5. SPOTLIGHT, BORDER SWEEP, MICRO-PHYSICS & CURSOR GLOW
+       ========================================================= */
+    #cursorGlow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 4;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(66, 133, 244, 0.11) 0%, rgba(168, 199, 250, 0.04) 40%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: left, top;
+    }
+
+    html:not(.dark) #cursorGlow {
+      background: radial-gradient(circle, rgba(10, 10, 10, 0.045) 0%, transparent 65%);
+    }
+
+    @media (hover: none) {
+      #cursorGlow { display: none; }
+    }
+
+    @property --beam-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinBeam {
+      to { --beam-angle: 360deg; }
+    }
+
+    .btn-beam-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 1.5px;
+      border-radius: 0.75rem;
+      background: conic-gradient(from var(--beam-angle), rgba(66,133,244,0.18) 0deg, #A8C7FA 60deg, #F6F2EA 120deg, #4285F4 200deg, rgba(66,133,244,0.12) 300deg, rgba(66,133,244,0.18) 360deg);
+      animation: spinBeam 3.2s linear infinite;
+      box-shadow: 0 0 30px -8px rgba(66, 133, 244, 0.48);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-beam-wrap:hover {
+      box-shadow: 0 0 40px -4px rgba(168, 199, 250, 0.55);
+    }
+
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight-color), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(115deg, transparent 20%, rgba(168, 199, 250, 0.55) 45%, rgba(246, 242, 234, 0.65) 55%, transparent 80%);
+      background-size: 220% 220%;
+      background-position: 140% 140%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease, background-position 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+      background-position: -40% -40%;
+    }
+
+    @keyframes radialBurst {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.9; }
+      70% { transform: translate(-50%, -50%) scale(1.8); opacity: 0.35; }
+      100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+    }
+
+    .upvote-burst {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(168, 199, 250, 0.85) 0%, rgba(66, 133, 244, 0.42) 45%, rgba(66, 133, 244, 0) 75%);
+      pointer-events: none;
+      animation: radialBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+    }
+
+    .burst-spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: sparkFly 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes digitRoll {
+      0% { transform: translateY(10px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .digit-roll {
+      display: inline-block;
+      animation: digitRoll 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-gentle {
+      animation: floatGentle 5s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+    }
+
+    .split-word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .split-word {
+      display: inline-block;
+      transform: translateY(115%);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+      transition-delay: calc(var(--word-i, 0) * 40ms);
+    }
+
+    .split-reveal.visible .split-word {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--stagger-i, 0) * 45ms);
+    }
+
+    .visible .stagger-item,
+    .stagger-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Timeline Vertical Rail */
+    .timeline-rail {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .timeline-rail {
+        padding-left: 2.75rem;
+      }
+    }
+
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0.75rem;
+      bottom: 0.75rem;
+      width: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    .timeline-node {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 1.65rem;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background-color: var(--bg-canvas);
+      border: 2px solid var(--border-strong);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .timeline-dot {
+        left: -2.75rem;
+      }
+    }
+
+    .timeline-node:hover .timeline-dot,
+    .timeline-node.is-current .timeline-dot {
+      border-color: var(--text-primary);
+      background-color: var(--text-primary);
+      transform: scale(1.15);
+    }
+
+    /* Side Chapter Rail */
+    .chapter-rail {
+      position: fixed;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 1280px) {
+      .chapter-rail { display: flex; }
+    }
+
+    .chapter-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      transition: color 0.25s ease;
+    }
+
+    .chapter-label {
+      opacity: 0;
+      transform: translateX(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .chapter-link:hover .chapter-label,
+    .chapter-link.is-active .chapter-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .chapter-link.is-active {
+      color: var(--text-primary);
+    }
+
+    .chapter-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--border-strong);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chapter-link.is-active .chapter-dot {
+      height: 20px;
+      background: var(--text-primary);
+    }
+
+    .magnetic-btn > span {
+      display: inline-flex;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    /* Reduce Motion Override */
+    html.reduce-motion *,
+    html.reduce-motion *::before,
+    html.reduce-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html.reduce-motion .spotlight-card { transform: none !important; }
+    html.reduce-motion .reveal,
+    html.reduce-motion .split-word,
+    html.reduce-motion .stagger-item {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-white/20">
+
+  <!-- Top Hairline Scroll-Progress Beam -->
+  <div id="scrollBeam" aria-hidden="true"></div>
+
+  <!-- Smooth Monochrome Cursor Spotlight -->
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Floating Side Chapter Rail -->
+  <nav id="chapterRail" class="chapter-rail opacity-0 pointer-events-none transition-opacity duration-500" aria-label="Section Progress">
+    <a href="#hero" data-rail="hero" class="chapter-link is-active"><span class="chapter-label">Home</span><span class="chapter-dot"></span></a>
+    <a href="#about" data-rail="about" class="chapter-link"><span class="chapter-label">About</span><span class="chapter-dot"></span></a>
+    <a href="#projects" data-rail="projects" class="chapter-link"><span class="chapter-label">Projects</span><span class="chapter-dot"></span></a>
+    <a href="#skills" data-rail="skills" class="chapter-link"><span class="chapter-label">Stack</span><span class="chapter-dot"></span></a>
+    <a href="#journey" data-rail="journey" class="chapter-link"><span class="chapter-label">Journey</span><span class="chapter-dot"></span></a>
+    <a href="#contact" data-rail="contact" class="chapter-link"><span class="chapter-label">Contact</span><span class="chapter-dot"></span></a>
+  </nav>
+
+  <!-- Film Grain Texture Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Subtle Gemini Blue OLED Ambient Auroras -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <div class="gemini-aurora absolute -top-56 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#4285F4]/12 blur-[150px]"></div>
+    <div class="gemini-aurora absolute bottom-0 -right-32 w-[480px] h-[480px] rounded-full bg-[#60A5FA]/8 blur-[160px]" style="animation-delay: -5s;"></div>
+  </div>
+
+  <!-- =========================================================
+       0. MONOCHROME SPLIT-DOOR ENTRANCE ("DRAGONOJAS")
+       ========================================================= -->
+  <div id="doorGate" aria-label="Portfolio Entrance Door">
+    <div class="door-sticky" id="doorSticky">
+      <div id="doorLeft" class="door-panel door-panel-left"></div>
+      <div id="doorRight" class="door-panel door-panel-right"></div>
+
+      <div id="doorSeal" class="door-center-seal px-4 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mono-card text-[11px] font-mono uppercase tracking-[0.25em] text-muted mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          <span>Dragon Studios · Portfolio</span>
+        </div>
+
+        <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-[0.06em]">
+          DragonOjas
+        </h2>
+        <p class="text-xs sm:text-sm font-mono text-muted mt-4 tracking-wider">
+          AI · PYTHON · ROBOTICS · WEB PLATFORMS
+        </p>
+
+        <div class="mt-10 flex flex-col items-center gap-3 pointer-events-auto">
+          <div class="flex items-center gap-2 text-xs font-mono text-muted animate-bounce">
+            <span>↓</span>
+            <span>Slide down to open</span>
+            <span>↓</span>
+          </div>
+          <button onclick="openDoorSmoothly()"
+            class="px-5 py-2 rounded-full text-[11px] font-mono btn-crisp">
+            Enter Portfolio
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. ULTRA-MINIMAL MONOCHROME NAVBAR
+       ========================================================= -->
+  <header id="mainNavbar" class="fixed top-0 inset-x-0 z-50 mono-nav transition-all duration-500 opacity-0 pointer-events-none">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none shrink-0" aria-label="DragonOjas Home">
+        <span class="w-6 h-6 rounded-md mono-elevated flex items-center justify-center font-mono text-[11px] font-bold">DO</span>
+        <div class="leading-none">
+          <span class="block font-display font-bold text-xs tracking-[0.18em]">DRAGONOJAS</span>
+          <span class="block font-mono text-[9px] tracking-[0.2em] text-dim mt-0.5">PORTFOLIO</span>
+        </div>
+      </a>
+
+      <!-- Uppercase Tracked Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.16em] text-muted" id="topNavLinks">
+        <a href="#hero" data-nav-section="hero" class="py-1 border-b border-transparent hover:text-white transition-colors">Home</a>
+        <a href="#about" data-nav-section="about" class="py-1 border-b border-transparent hover:text-white transition-colors">About</a>
+        <a href="#projects" data-nav-section="projects" class="py-1 border-b border-transparent hover:text-white transition-colors">Projects</a>
+        <a href="#skills" data-nav-section="skills" class="py-1 border-b border-transparent hover:text-white transition-colors">Stack</a>
+        <a href="#journey" data-nav-section="journey" class="py-1 border-b border-transparent hover:text-white transition-colors">Journey</a>
+        <a href="#contact" data-nav-section="contact" class="py-1 border-b border-transparent hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button onclick="openCommandPalette()" title="Command Palette (Ctrl/Cmd + K)"
+          class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-lg text-[11px] font-mono mono-card text-muted hover:text-white transition-colors">
+          ⌘K
+        </button>
+
+        <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Monochrome Theme"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono mono-card text-muted hover:text-white transition-colors">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button id="motionBtn" onclick="toggleReduceMotion()" title="Toggle Reduce Motion" aria-pressed="false"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono mono-card text-muted hover:text-white transition-colors">
+          <span id="motionLabel">Motion</span>
+        </button>
+
+        <a href="#contact" class="px-4 py-2 rounded-lg text-[11px] font-mono uppercase tracking-[0.12em] mono-card hover:bg-white hover:text-black transition-all">
+          Let’s Talk
+        </a>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg mono-card" aria-label="Toggle Menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-hairline px-4 py-3 space-y-1 text-xs font-mono uppercase tracking-wider">
+      <a href="#hero" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">About</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">Projects</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">Stack</a>
+      <a href="#journey" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">Journey</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/5">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Scroll spacer that drives the Split-Door Entrance -->
+    <div id="doorSpacer" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         2. HERO SECTION (2-COLUMN EDITORIAL MONOCHROME LAYOUT)
+         ========================================================= -->
+    <section id="hero" class="relative pt-24 pb-16 sm:pt-28 sm:pb-24 border-b border-hairline overflow-hidden">
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Identity, Headline, Pills & Crisp White CTA -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mono-card text-[10px] font-mono uppercase tracking-[0.18em] text-muted">
+              <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+              <span>Founder of Dragon Studios · Class 9 Developer</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-[1.06]">
+              HI, I’M
+              <span class="inline-flex items-baseline">
+                <span id="typedName" class="editorial-italic text-[1.15em] font-normal">Ojas</span><span class="typing-cursor" aria-hidden="true"></span>
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+              Crafting high-performance mobile apps, web platforms, and digital experiences from the ground up. Focused on clean architecture, smooth UI, and shipping real-world products.
+            </p>
+
+            <!-- Role Pills -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full mono-card text-[11px] font-mono uppercase tracking-wider text-muted">Prompt Engineer</span>
+              <span class="px-3.5 py-1.5 rounded-full mono-card text-[11px] font-mono uppercase tracking-wider text-muted">Intermediate Python Developer</span>
+              <span class="px-3.5 py-1.5 rounded-full mono-card text-[11px] font-mono uppercase tracking-wider text-muted">Student Developer</span>
+            </div>
+
+            <!-- Crisp White CTA + Conic Beam + Icon Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#projects" class="magnetic-btn btn-beam-wrap active:scale-95">
+                <span class="btn-crisp px-6 py-3 rounded-[10px] text-xs font-mono font-semibold uppercase tracking-[0.14em] inline-flex items-center gap-2">
+                  <span>View Projects</span>
+                  <span>↗</span>
+                </span>
+              </a>
+
+              <a href="https://github.com/dragonojas" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                class="w-11 h-11 rounded-xl mono-card flex items-center justify-center text-muted hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+                </svg>
+              </a>
+
+              <button onclick="copyEmail()" aria-label="Copy Email" title="Copy codedragon595@gmail.com"
+                class="w-11 h-11 rounded-xl mono-card flex items-center justify-center text-muted hover:text-white transition-colors font-mono text-xs">
+                @
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Monochrome Identity + Interactive Shell Card -->
+          <div class="lg:col-span-5">
+            <div class="spotlight-card tilt-card mono-card rounded-2xl p-6 sm:p-7 space-y-6"
+              onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <div class="relative z-10 flex items-start justify-between gap-4 pb-5 border-b border-hairline">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl mono-elevated flex items-center justify-center font-display font-bold text-base">
+                    DO
+                  </div>
+                  <div>
+                    <p class="font-display font-bold text-sm tracking-wider uppercase">DragonOjas</p>
+                    <p class="text-[11px] font-mono text-muted mt-0.5">BASED IN INDIA · CLASS 9</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-md mono-elevated text-muted">v1.0</span>
+              </div>
+
+              <p class="relative z-10 text-xs sm:text-sm text-muted leading-relaxed">
+                I blend AI engineering, clean architecture, and responsive design to turn ideas into real-world apps, robotics logic, and interactive web tools.
+              </p>
+
+              <div class="relative z-10 grid grid-cols-3 gap-4 pt-1 pb-5 border-b border-hairline text-[11px] font-mono">
+                <div>
+                  <p class="text-dim uppercase text-[9px] tracking-widest mb-1">Studio</p>
+                  <p class="font-semibold">Dragon Studios</p>
+                </div>
+                <div>
+                  <p class="text-dim uppercase text-[9px] tracking-widest mb-1">Shipped</p>
+                  <p class="font-semibold">5+ Projects</p>
+                </div>
+                <div>
+                  <p class="text-dim uppercase text-[9px] tracking-widest mb-1">Focus</p>
+                  <p class="font-semibold">AI · Web · Games</p>
+                </div>
+              </div>
+
+              <!-- Compact Interactive Terminal -->
+              <div class="relative z-10 space-y-2.5">
+                <div class="flex items-center justify-between text-[10px] font-mono text-dim">
+                  <span>&gt;_ dragon-shell</span>
+                  <span>try: projects, stack, awards</span>
+                </div>
+                <div id="terminalOutput" class="mono-elevated rounded-xl p-3 text-[11px] font-mono text-muted max-h-24 overflow-y-auto space-y-1">
+                  <div><span class="opacity-60">$</span> whoami → Ojas (Founder, Dragon Studios)</div>
+                </div>
+                <form onsubmit="runTerminalCmd(event)" class="flex gap-2">
+                  <input id="terminalInput" type="text" placeholder="Type command..."
+                    class="flex-1 px-3 py-2 rounded-lg text-xs font-mono mono-elevated focus:outline-none focus:border-white/40" />
+                  <button type="submit" class="btn-crisp px-3.5 py-2 rounded-lg text-[11px] font-mono font-semibold">Run</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Thin Monochrome Milestones Strip (Like Reference Screenshot) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-hairline">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-4">
+            <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-dim mb-1">Recognition &amp; Milestones</p>
+            <p class="text-xs text-muted">National AI challenges, olympiads, and robotics competitions.</p>
+          </div>
+          <div class="lg:col-span-8 flex flex-wrap gap-x-8 gap-y-3 text-[11px] font-mono uppercase tracking-[0.14em] text-muted">
+            <span>— IIT Bombay SparkX Qualified</span>
+            <span>— GLF AI Olympiad Topper</span>
+            <span>— IIT Kanpur Robotics 3rd Place</span>
+            <span>— Dragon Studios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME & QUICK FACTS (CLEAN 2-COLUMN LAYOUT)
+         ========================================================= -->
+    <section id="about" class="py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left: About Me Narrative -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-2">About Me</p>
+              <h2 class="split-reveal reveal font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em]">
+                Curious builder turning ideas into <span class="editorial-italic text-[1.12em]">real</span> products.
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+              <p>
+                Hey! I’m <strong class="text-white font-medium">Ojas</strong>, a Class 9 student from India who loves coding, AI, designing, and building things on the web.
+              </p>
+              <p>
+                I started by experimenting with simple code and gradually got into bigger projects involving AI, web development, game development, and automation.
+              </p>
+              <p>
+                I’m still learning, so I don’t pretend to know everything. My goal is to keep building, improving, and eventually turn some of my ideas into real products.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Well-Arranged Quick Facts Grid -->
+          <div class="lg:col-span-5 reveal">
+            <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-4">Quick Facts</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="spotlight-card mono-card rounded-xl p-4" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <p class="text-[10px] font-mono text-dim mb-1">01</p>
+                <p class="font-display font-bold text-sm">Class 9 Student</p>
+                <p class="text-xs text-muted mt-0.5">Curious learner</p>
+              </div>
+
+              <div class="spotlight-card mono-card rounded-xl p-4" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <p class="text-[10px] font-mono text-dim mb-1">02</p>
+                <p class="font-display font-bold text-sm">Developer</p>
+                <p class="text-xs text-muted mt-0.5">Code creator</p>
+              </div>
+
+              <div class="spotlight-card mono-card rounded-xl p-4" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <p class="text-[10px] font-mono text-dim mb-1">03</p>
+                <p class="font-display font-bold text-sm">AI Enthusiast</p>
+                <p class="text-xs text-muted mt-0.5">LLMs &amp; tools</p>
+              </div>
+
+              <div class="spotlight-card mono-card rounded-xl p-4" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <p class="text-[10px] font-mono text-dim mb-1">04</p>
+                <p class="font-display font-bold text-sm">UI/UX Explorer</p>
+                <p class="text-xs text-muted mt-0.5">Clean interfaces</p>
+              </div>
+
+              <div class="spotlight-card mono-card rounded-xl p-4 sm:col-span-2 flex items-center justify-between" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <div>
+                  <p class="text-[10px] font-mono text-dim mb-0.5">05 · STUDIO</p>
+                  <p class="font-display font-bold text-sm">Founder — Dragon Studios</p>
+                </div>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md mono-elevated text-muted">Active</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SCROLL-DRIVEN LEFT-TO-RIGHT PROJECTS SHOWCASE
+         ========================================================= -->
+    <section id="projects" class="overflow-x-clip border-b border-hairline">
+      <div class="projects-sticky">
+        <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-2">Selected Works</p>
+              <h2 class="split-reveal reveal font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em]">
+                Projects in <span class="editorial-italic text-[1.1em]">order.</span>
+              </h2>
+              <p class="text-muted text-xs sm:text-sm mt-2 max-w-xl">
+                Slide down to glide through CureAI, ARC, ROBORACER, Hand Cricket, and MindFlip from left to right.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div id="projectProgressBadge" class="px-3.5 py-2 rounded-lg mono-card text-xs font-mono flex items-center gap-2.5">
+                <span id="projSlideCounter">01 / 05</span>
+                <div class="w-20 h-1 rounded-full mono-elevated overflow-hidden">
+                  <div id="projSlideBar" class="h-full bg-current transition-all duration-150" style="width: 20%"></div>
+                </div>
+              </div>
+              <button onclick="toggleProjectLayout()" id="layoutToggleBtn"
+                class="px-3.5 py-2 rounded-lg text-xs font-mono mono-card text-muted hover:text-white transition-colors">
+                ⊞ Grid View
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projectsViewport" class="projects-viewport">
+          <div id="projectsTrack" class="projects-scroll-track"></div>
+        </div>
+
+        <div id="projectsGrid" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. STACK & CAPABILITIES
+         ========================================================= -->
+    <section id="skills" class="py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 reveal">
+          <div class="lg:col-span-6">
+            <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-2">Capabilities &amp; Stack</p>
+            <h2 class="split-reveal reveal font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em]">
+              Tools &amp; <span class="editorial-italic text-[1.1em]">architecture.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-6">
+            <p class="text-sm text-muted leading-relaxed">
+              Combining prompt engineering, Python, C++ robotics, and modern web tooling to build reliable products from zero to launch.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Filterable Tech Stack -->
+          <div class="lg:col-span-6 spotlight-card tilt-card mono-card rounded-2xl p-6 sm:p-8 reveal"
+            onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+            <div class="relative z-10">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h3 class="font-display font-bold text-lg">Technical Arsenal</h3>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-mono" id="skillFilters"></div>
+              </div>
+              <div id="skillBadges" class="flex flex-wrap gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Micro-Physics Tap Lab -->
+          <div class="lg:col-span-3 spotlight-card tilt-card mono-card rounded-2xl p-6 reveal flex flex-col justify-between"
+            onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-dim">Micro-Physics</span>
+                <span class="text-xs font-mono">▲ <span id="padScoreNum">108</span></span>
+              </div>
+              <h3 class="font-display font-bold text-base mb-1">Tactile Lab</h3>
+              <p class="text-xs text-muted mb-4">Tap to trigger radial shockwaves &amp; sparks.</p>
+              <div id="sensoryPad" onclick="triggerBurst(event, 'sensoryPad', 'padBurstLayer', 'padScoreNum')"
+                class="relative h-28 rounded-xl mono-elevated cursor-pointer select-none overflow-hidden flex flex-col items-center justify-center text-center hover:border-white/40 transition-colors">
+                <div id="padBurstLayer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+                <span class="relative z-10 text-lg mb-1">✦</span>
+                <span class="relative z-10 text-[11px] font-mono text-muted">Tap anywhere</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow Card -->
+          <div class="lg:col-span-3 spotlight-card tilt-card mono-card rounded-2xl p-6 reveal flex flex-col justify-between"
+            onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+            <div class="relative z-10 space-y-4">
+              <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-dim">Engineering Flow</p>
+              <div class="space-y-3 text-xs">
+                <div class="pb-3 border-b border-hairline">
+                  <p class="font-mono font-semibold mb-0.5">01 · Architect</p>
+                  <p class="text-muted">Clean data models in Supabase &amp; Postgres.</p>
+                </div>
+                <div class="pb-3 border-b border-hairline">
+                  <p class="font-mono font-semibold mb-0.5">02 · Prompt &amp; Build</p>
+                  <p class="text-muted">Python, C++, JS &amp; AI prompting.</p>
+                </div>
+                <div>
+                  <p class="font-mono font-semibold mb-0.5">03 · Ship &amp; Refine</p>
+                  <p class="text-muted">Speed, UI craft &amp; deployment.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. MY JOURNEY (VISUAL TIMELINE), LEARNING & VISION
+         ========================================================= -->
+    <section id="journey" class="py-24 border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+        <!-- 6A. Vertical Connected Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-24 reveal">
+            <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-2">My Journey</p>
+            <h2 class="split-reveal reveal font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] mb-4">
+              From first lines to <span class="editorial-italic text-[1.1em]">Dragon Studios.</span>
+            </h2>
+            <p class="text-sm text-muted leading-relaxed">
+              From writing my first lines of code to building AI applications and founding Dragon Studios.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 timeline-rail space-y-6 reveal" id="timelineRail">
+            <div id="timelineProgress" class="absolute left-[7px] top-3 w-[1.5px] bg-gradient-to-b from-[#4285F4] via-[#A8C7FA] to-[#F6F2EA] shadow-[0_0_12px_rgba(66,133,244,0.75)] transition-all duration-100" style="height: 0%;"></div>
+            <!-- 2024 -->
+            <div class="timeline-node">
+              <span class="timeline-dot"></span>
+              <div class="spotlight-card mono-card rounded-2xl p-6" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-mono font-semibold">2024 · Beginning</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded mono-elevated text-muted">Phase 01</span>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1.5">Started coding</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Began experimenting with programming and building small projects. Discovered the thrill of making things run in the browser and terminal.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2025 -->
+            <div class="timeline-node">
+              <span class="timeline-dot"></span>
+              <div class="spotlight-card mono-card rounded-2xl p-6" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-mono font-semibold">2025 · Expansion</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded mono-elevated text-muted">Phase 02</span>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1.5">Exploring AI</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Started learning about AI tools, APIs, prompting, and AI-powered applications. Experimented with integrating LLMs into functional web tools.
+                </p>
+              </div>
+            </div>
+
+            <!-- 2026 -->
+            <div class="timeline-node">
+              <span class="timeline-dot"></span>
+              <div class="spotlight-card mono-card rounded-2xl p-6" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-mono font-semibold">2026 · Creation</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded mono-elevated text-muted">Phase 03</span>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1.5">Dragon Studios</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Started building multiple projects and created Dragon Studios as a place for my ideas. Launched interactive games, modding tools, and experimental prototypes.
+                </p>
+              </div>
+            </div>
+
+            <!-- Now -->
+            <div class="timeline-node is-current">
+              <span class="timeline-dot"></span>
+              <div class="spotlight-card mono-card rounded-2xl p-6 border-white/25" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-mono font-semibold">Now · In Action</span>
+                  <span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded btn-crisp">Active</span>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1.5">Building more</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Working on AI SaaS, web apps, games, and learning more advanced development every single day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6B. What I'm Learning -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim mb-2">What I’m Learning</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-4xl tracking-[-0.03em]">
+                Sharpening my <span class="editorial-italic text-[1.1em]">craft</span> daily.
+              </h3>
+            </div>
+            <p class="text-xs sm:text-sm text-muted max-w-md">
+              Staying genuine: I’m currently expanding my toolkit and sharpening my craft across these areas.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">01 · FRONTEND</p>
+              <h4 class="font-display font-bold text-sm mb-1">React &amp; Next.js</h4>
+              <p class="text-xs text-muted">Modern UI frameworks &amp; App Router</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">02 · SERVER</p>
+              <h4 class="font-display font-bold text-sm mb-1">Backend Development</h4>
+              <p class="text-xs text-muted">Server logic, routes &amp; auth</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">03 · DATABASE</p>
+              <h4 class="font-display font-bold text-sm mb-1">Supabase</h4>
+              <p class="text-xs text-muted">Postgres DB, edge functions &amp; storage</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">04 · INTEGRATIONS</p>
+              <h4 class="font-display font-bold text-sm mb-1">APIs</h4>
+              <p class="text-xs text-muted">REST endpoints, streaming &amp; webhooks</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">05 · AI</p>
+              <h4 class="font-display font-bold text-sm mb-1">AI Application Dev</h4>
+              <p class="text-xs text-muted">Agent workflows &amp; vector search</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">06 · GAMES</p>
+              <h4 class="font-display font-bold text-sm mb-1">Game Dev with Godot</h4>
+              <p class="text-xs text-muted">2D/3D physics, GDScript &amp; gameplay</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">07 · DESIGN</p>
+              <h4 class="font-display font-bold text-sm mb-1">Better UI/UX</h4>
+              <p class="text-xs text-muted">Typography, spatial flow &amp; micro-interactions</p>
+            </div>
+            <div class="spotlight-card mono-card rounded-xl p-5" onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+              <p class="text-[10px] font-mono text-dim mb-1.5">08 · LOGIC</p>
+              <h4 class="font-display font-bold text-sm mb-1">Problem Solving &amp; DSA</h4>
+              <p class="text-xs text-muted">Data structures &amp; computational thinking</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6C. Vision & Ambition (Future Goals) -->
+        <div class="mono-card rounded-2xl p-8 sm:p-12 reveal">
+          <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
+            <div class="hidden sm:block w-0.5 shrink-0 bg-current opacity-80"></div>
+            <div class="space-y-5">
+              <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim">Vision &amp; Ambition · Future Goals</p>
+              <blockquote class="font-display font-bold text-xl sm:text-3xl leading-snug tracking-[-0.02em]">
+                “I want to build Dragon Studios to turn my ideas into real projects, learn new things, solve problems, and create something that helps others in their daily life—something I can be proud of as I grow.”
+              </blockquote>
+              <div class="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-serif italic text-2xl">Dragon Ojas</p>
+                  <p class="text-[11px] font-mono text-dim">Founder, Dragon Studios · Constantly shipping</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg mono-elevated text-[11px] font-mono text-muted">Always Building</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT & COLLABORATION
+         ========================================================= -->
+    <section id="contact" class="py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mono-card rounded-2xl p-8 sm:p-12 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <p class="text-[11px] font-mono uppercase tracking-[0.22em] text-dim">Contact</p>
+              <h2 class="split-reveal reveal font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em]">
+                Let’s build something <span class="editorial-italic text-[1.1em]">meaningful.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed max-w-lg">
+                Have an idea, AI project, or collaboration in mind? Reach out directly—always open to learning and shipping.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="copyEmail()" class="btn-crisp px-5 py-3 rounded-xl text-xs font-mono font-semibold flex items-center gap-2">
+                  <span>codedragon595@gmail.com</span>
+                  <span class="opacity-60">⧉</span>
+                </button>
+                <a href="mailto:codedragon595@gmail.com"
+                  class="px-5 py-3 rounded-xl text-xs font-mono mono-card text-muted hover:text-white transition-colors">
+                  Open Mail →
+                </a>
+                <a href="https://github.com/dragonojas" target="_blank" rel="noopener noreferrer"
+                  class="px-5 py-3 rounded-xl text-xs font-mono mono-card text-muted hover:text-white transition-colors">
+                  github.com/dragonojas ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <form onsubmit="handleContactSubmit(event)" class="mono-elevated rounded-xl p-5 space-y-3">
+                <p class="text-[10px] font-mono uppercase tracking-widest text-dim">Quick Message</p>
+                <input id="contactName" type="text" required placeholder="Your name"
+                  class="w-full px-3.5 py-2.5 rounded-lg text-xs mono-card focus:outline-none focus:border-white/40" />
+                <input id="contactEmail" type="email" required placeholder="your@email.com"
+                  class="w-full px-3.5 py-2.5 rounded-lg text-xs mono-card focus:outline-none focus:border-white/40" />
+                <textarea id="contactMsg" rows="3" required placeholder="Tell me about your idea..."
+                  class="w-full px-3.5 py-2.5 rounded-lg text-xs mono-card focus:outline-none focus:border-white/40 resize-none"></textarea>
+                <button type="submit" class="w-full py-3 rounded-lg text-xs font-mono font-semibold uppercase tracking-wider btn-crisp">
+                  Send Message →
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       8. MINIMAL MONOCHROME FOOTER
+       ========================================================= -->
+  <footer class="relative z-10 border-t border-hairline py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-bold text-sm tracking-[0.18em]">DRAGONOJAS</span>
+        <span class="text-xs font-mono text-dim">© 2026 Dragon Studios</span>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-mono text-muted">
+        <button onclick="openCommandPalette()" class="hover:text-white transition-colors">⌘K</button>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#journey" class="hover:text-white transition-colors">Journey</a>
+        <a href="https://github.com/dragonojas" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl mono-card text-xs font-mono shadow-2xl">
+    <span>✓</span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- ⌘K Command Palette Modal -->
+  <div id="cmdModal" class="fixed inset-0 z-50 hidden items-start justify-center pt-24 p-4 bg-black/80 backdrop-blur-sm"
+    onclick="if(event.target===this) closeModal('cmdModal')">
+    <div class="w-full max-w-lg mono-card rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-hairline">
+        <input id="cmdInput" type="text" oninput="renderCommands()"
+          placeholder="Jump to section, inspect a project, or run action..."
+          class="flex-1 bg-transparent text-sm font-mono focus:outline-none" />
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded mono-elevated text-dim">ESC</span>
+      </div>
+      <div id="cmdList" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    onclick="if(event.target===this) closeModal('projectModal')">
+    <div class="w-full max-w-xl mono-card rounded-2xl p-6 sm:p-8 relative">
+      <button onclick="closeModal('projectModal')"
+        class="absolute top-4 right-4 w-8 h-8 rounded-lg mono-elevated flex items-center justify-center text-xs hover:text-white"
+        aria-label="Close">✕</button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE PORTFOLIO SCRIPT
+       ========================================================= -->
+  <script>
+    let isDark = true;
+    let reduceMotion = false;
+
+    function setTheme(dark) {
+      isDark = dark;
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() { setTheme(!isDark); }
+
+    function toggleReduceMotion() {
+      reduceMotion = !reduceMotion;
+      document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+      document.getElementById('motionLabel').textContent = reduceMotion ? 'Static' : 'Motion';
+      document.getElementById('motionBtn').setAttribute('aria-pressed', String(reduceMotion));
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollBeam').style.width = `${pct}%`;
+    }, { passive: true });
+
+    /* Writing Animation: Ojas <-> DragonOjas */
+    const nameWords = ['Ojas', 'DragonOjas'];
+    let wordIdx = 0;
+    let charIdx = nameWords[0].length;
+    let isDeleting = false;
+
+    function tickNameWriter() {
+      const el = document.getElementById('typedName');
+      if (!el) return;
+      if (reduceMotion) { el.textContent = 'DragonOjas'; return; }
+      const currentWord = nameWords[wordIdx];
+      if (!isDeleting) {
+        charIdx++;
+        el.textContent = currentWord.slice(0, charIdx);
+        if (charIdx === currentWord.length) {
+          isDeleting = true;
+          setTimeout(tickNameWriter, 1900);
+          return;
+        }
+        setTimeout(tickNameWriter, 110);
+      } else {
+        charIdx--;
+        el.textContent = currentWord.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          wordIdx = (wordIdx + 1) % nameWords.length;
+          setTimeout(tickNameWriter, 380);
+          return;
+        }
+        setTimeout(tickNameWriter, 65);
+      }
+    }
+
+    /* Interactive Terminal */
+    function runTerminalCmd(e) {
+      e.preventDefault();
+      const input = document.getElementById('terminalInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      const cmd = raw.toLowerCase();
+      const out = document.getElementById('terminalOutput');
+
+      let reply = `Unknown command "${raw.replace(/</g, '&lt;')}". Try: projects, stack, awards, contact.`;
+      if (cmd === 'projects') reply = 'CureAI · ARC · ROBORACER · Hand Cricket · MindFlip';
+      else if (cmd === 'stack') reply = 'Python, C++, HTML/CSS/JS, Supabase, Firebase, PostgreSQL, Claude, Gemini, Antigravity, Arduino';
+      else if (cmd === 'awards') reply = 'IIT Bombay SparkX Qualified · GLF AI Olympiad Topper · IIT Kanpur Robotics 3rd Place';
+      else if (cmd === 'contact') reply = 'codedragon595@gmail.com | github.com/dragonojas';
+      else if (cmd === 'whoami') reply = 'Ojas (DragonOjas) — Class 9 Student & Founder of Dragon Studios';
+
+      out.innerHTML += `<div><span class="opacity-60">$</span> ${raw.replace(/</g, '&lt;')} → ${reply}</div>`;
+      out.scrollTop = out.scrollHeight;
+      input.value = '';
+    }
+
+    /* Projects Data & Scroll-Driven Left-to-Right Track */
+    const projects = [
+      {
+        id: 'cureai',
+        num: '01',
+        name: 'CureAI',
+        category: 'AI Healthcare',
+        summary: 'An AI-powered healthcare assistant designed to deliver fast symptom guidance, health insights, and intelligent medical support.',
+        details: 'Engineered to bridge rapid symptom triage with clear, structured health insights using modern LLM APIs and responsive React/Next.js architecture.',
+        tags: ['AI / LLM API', 'Next.js / React', 'TypeScript', 'Tailwind CSS'],
+        status: 'Live · Vercel',
+        liveUrl: 'https://cureaidai.vercel.app/',
+        repoUrl: 'https://github.com/dragonojas',
+      },
+      {
+        id: 'arc',
+        num: '02',
+        name: 'ARC',
+        category: 'Digital Workspace',
+        summary: 'A streamlined, high-speed productivity and digital workspace built for focus, clean workflows, and modern UI responsiveness.',
+        details: 'Designed around zero-noise Living Spaces, Space Memory backlinks, Shared Projects, and responsive full-stack architecture.',
+        tags: ['TypeScript', 'React / Next.js', 'Tailwind CSS', 'Full-Stack'],
+        status: 'Live · Vercel',
+        liveUrl: 'https://arc-website-beryl.vercel.app/',
+        repoUrl: 'https://github.com/dragonojas',
+      },
+      {
+        id: 'roboracer',
+        num: '03',
+        name: 'ROBORACER',
+        category: 'Robotics Engine',
+        summary: 'A C++ robotics and autonomous racing engine focused on real-time control logic, path handling, and hardware-level performance.',
+        details: 'Built for high-frequency sensor loops, low-latency steering decisions, and deterministic embedded execution.',
+        tags: ['C++', 'Robotics', 'Embedded Logic', 'Algorithms'],
+        status: 'Open Source · GitHub',
+        liveUrl: 'https://github.com/dragonOjas/ROBORACER',
+        repoUrl: 'https://github.com/dragonOjas/ROBORACER',
+      },
+      {
+        id: 'hand-cricket',
+        num: '04',
+        name: 'Hand Cricket',
+        category: 'Web Game',
+        summary: 'An interactive browser adaptation of the classic Indian schoolyard game featuring turn-based logic, live score tracking, and instant web play.',
+        details: 'Captures the classic game with turn-by-turn state management, instant browser responsiveness, and clean scoreboards.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages'],
+        status: 'Live · GitHub Pages',
+        liveUrl: 'https://dragonojas.github.io/Hand-cricket/',
+        repoUrl: 'https://github.com/dragonojas',
+      },
+      {
+        id: 'mindflip',
+        num: '05',
+        name: 'MindFlip',
+        category: 'Puzzle Game',
+        summary: 'A browser-based memory and pattern-matching puzzle game engineered with responsive card animations and state-driven game logic.',
+        details: 'Focuses on smooth 3D card-flip transitions, move/timer state tracking, and crisp visual feedback.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'Game Logic'],
+        status: 'Live · GitHub Pages',
+        liveUrl: 'https://dragonojas.github.io/mindflip-game/',
+        repoUrl: 'https://github.com/dragonojas',
+      },
+    ];
+
+    function buildProjectCardHTML(p, isSlide = true) {
+      return `
+        <article onclick="openProjectModal('${p.id}')"
+          class="${isSlide ? 'project-slide-card' : ''} spotlight-card tilt-card mono-card rounded-2xl p-6 cursor-pointer flex flex-col justify-between group"
+          onmousemove="trackSpotlightAndTilt(event, this)" onmouseleave="resetTilt(this)">
+          <div class="relative z-10">
+            <div class="mono-elevated rounded-xl p-4 mb-5 flex flex-col justify-between h-28">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-dim">
+                <span>${p.num} · ${p.category}</span>
+                <span>Inspect ↗</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl tracking-tight">${p.name}</h3>
+            </div>
+
+            <p class="text-xs sm:text-sm text-muted leading-relaxed line-clamp-3 mb-4">${p.summary}</p>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${p.tags.map((t) => `<span class="text-[10px] font-mono px-2.5 py-1 rounded-md mono-elevated text-muted">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="relative z-10 pt-3 border-t border-hairline flex items-center justify-between text-[11px] font-mono">
+            <span class="text-dim">${p.status}</span>
+            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+              class="font-semibold hover:underline">Launch ↗</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProjects() {
+      const orderedForLTR = [...projects].reverse();
+      document.getElementById('projectsTrack').innerHTML = orderedForLTR.map((p) => buildProjectCardHTML(p, true)).join('');
+      document.getElementById('projectsGrid').innerHTML = projects.map((p) => buildProjectCardHTML(p, false)).join('');
+    }
+
+    let gridMode = false;
+    function toggleProjectLayout() {
+      gridMode = !gridMode;
+      const section = document.getElementById('projects');
+      const viewport = document.getElementById('projectsViewport');
+      const grid = document.getElementById('projectsGrid');
+      const badge = document.getElementById('projectProgressBadge');
+      const btn = document.getElementById('layoutToggleBtn');
+      if (gridMode) {
+        section.classList.add('is-grid-mode');
+        viewport.classList.add('hidden');
+        badge.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.classList.add('grid');
+        btn.textContent = '⇄ Slide View';
+      } else {
+        section.classList.remove('is-grid-mode');
+        grid.classList.add('hidden');
+        grid.classList.remove('grid');
+        viewport.classList.remove('hidden');
+        badge.classList.remove('hidden');
+        btn.textContent = '⊞ Grid View';
+        updateScrollDrivenEffects();
+      }
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('projectModalBody').innerHTML = `
+        <div class="mono-elevated rounded-xl p-5 mb-5">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-dim">${p.num} · ${p.category}</span>
+          <h3 class="font-display font-extrabold text-3xl mt-2">${p.name}</h3>
+        </div>
+        <p class="text-sm leading-relaxed mb-3">${p.summary}</p>
+        <p class="text-xs text-muted leading-relaxed mb-5">${p.details}</p>
+        <div class="flex flex-wrap gap-2 mb-6">
+          ${p.tags.map((t) => `<span class="text-xs font-mono px-3 py-1 rounded-lg mono-elevated text-muted">${t}</span>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+            class="py-3 rounded-xl text-xs font-mono font-semibold text-center btn-crisp">
+            ${p.id === 'roboracer' ? 'View Repository ↗' : 'Launch Live App ↗'}
+          </a>
+          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer"
+            class="py-3 rounded-xl text-xs font-mono font-semibold text-center mono-card hover:text-white transition-colors">
+            GitHub ↗
+          </a>
+        </div>
+      `;
+      const m = document.getElementById('projectModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    /* Skills Arsenal */
+    const skills = [
+      { name: 'Python', cat: 'Languages' },
+      { name: 'C++', cat: 'Languages' },
+      { name: 'HTML5 / CSS3 / JS', cat: 'Languages' },
+      { name: 'Prompt Engineering', cat: 'AI' },
+      { name: 'Claude', cat: 'AI' },
+      { name: 'Antigravity', cat: 'AI' },
+      { name: 'GitHub Copilot', cat: 'AI' },
+      { name: 'Gemini', cat: 'AI' },
+      { name: 'Supabase', cat: 'Backend' },
+      { name: 'Firebase', cat: 'Backend' },
+      { name: 'PostgreSQL', cat: 'Backend' },
+      { name: 'REST APIs', cat: 'Backend' },
+      { name: 'Figma', cat: 'Tools' },
+      { name: 'Git & GitHub', cat: 'Tools' },
+      { name: 'Android Studio', cat: 'Tools' },
+      { name: 'VS Code', cat: 'Tools' },
+      { name: 'Arduino', cat: 'Tools' },
+    ];
+    let activeSkillCat = 'All';
+
+    function renderSkills() {
+      const cats = ['All', 'AI', 'Languages', 'Backend', 'Tools'];
+      document.getElementById('skillFilters').innerHTML = cats
+        .map(
+          (c) => `<button onclick="setSkillCat('${c}')" class="px-2.5 py-1 rounded-lg transition-colors ${
+            c === activeSkillCat ? 'btn-crisp font-semibold' : 'mono-elevated text-muted hover:text-white'
+          }">${c}</button>`
+        )
+        .join('');
+
+      const visible = activeSkillCat === 'All' ? skills : skills.filter((s) => s.cat === activeSkillCat);
+      document.getElementById('skillBadges').innerHTML = visible
+        .map(
+          (s, i) => `<span style="--stagger-i:${i}" class="stagger-item visible px-3.5 py-2 rounded-lg mono-elevated text-xs font-mono text-muted hover:text-white transition-colors">${s.name}</span>`
+        )
+        .join('');
+    }
+
+    function setSkillCat(cat) { activeSkillCat = cat; renderSkills(); }
+
+    /* Contact Actions */
+    function copyEmail() {
+      const email = 'codedragon595@gmail.com';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => showToast('Copied codedragon595@gmail.com'));
+      } else {
+        showToast('Email: codedragon595@gmail.com');
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMsg').value.trim();
+      window.location.href = `mailto:codedragon595@gmail.com?subject=${encodeURIComponent(`Portfolio Inquiry from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${msg}`)}`;
+      showToast('Opening email client...');
+    }
+
+    /* Spotlight, 3D Tilt & Magnetic Buttons */
+    function trackSpotlightAndTilt(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.setProperty('--mouse-x', `${x}px`);
+      el.style.setProperty('--mouse-y', `${y}px`);
+      if (!reduceMotion && el.classList.contains('tilt-card')) {
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+    }
+
+    function resetTilt(el) { el.style.transform = ''; }
+
+    function triggerBurst(e, boxId, layerId, counterId) {
+      const numEl = document.getElementById(counterId);
+      numEl.textContent = Number(numEl.textContent) + 1;
+      numEl.classList.remove('digit-roll');
+      void numEl.offsetWidth;
+      numEl.classList.add('digit-roll');
+
+      const box = document.getElementById(boxId);
+      const layer = document.getElementById(layerId);
+      const rect = box.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const burst = document.createElement('div');
+      burst.className = 'upvote-burst';
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      layer.appendChild(burst);
+      setTimeout(() => burst.remove(), 680);
+
+      const colors = ['#F6F2EA', '#A8C7FA', '#4285F4', '#FFFFFF'];
+      for (let i = 0; i < 10; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'burst-spark';
+        const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+        const dist = 34 + Math.random() * 28;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.backgroundColor = colors[i % colors.length];
+        spark.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        layer.appendChild(spark);
+        setTimeout(() => spark.remove(), 620);
+      }
+    }
+
+    document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+      const inner = btn.querySelector('span');
+      btn.addEventListener('mousemove', (e) => {
+        if (reduceMotion) return;
+        const rect = btn.getBoundingClientRect();
+        const dx = e.clientX - rect.left - rect.width / 2;
+        const dy = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${dx * 0.14}px, ${dy * 0.14}px)`;
+        if (inner) inner.style.transform = `translate(${dx * 0.06}px, ${dy * 0.06}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+        if (inner) inner.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    /* ⌘K Command Palette */
+    const baseCommands = [
+      { label: 'Home & Overview', tag: 'Section', action: () => { location.hash = '#hero'; } },
+      { label: 'About Me & Quick Facts', tag: 'Section', action: () => { location.hash = '#about'; } },
+      { label: 'Projects Showcase', tag: 'Section', action: () => { location.hash = '#projects'; } },
+      { label: 'Technical Stack', tag: 'Section', action: () => { location.hash = '#skills'; } },
+      { label: 'My Journey, Learning & Vision', tag: 'Section', action: () => { location.hash = '#journey'; } },
+      { label: 'Contact', tag: 'Section', action: () => { location.hash = '#contact'; } },
+      { label: 'Copy Email (codedragon595@gmail.com)', tag: 'Contact', action: copyEmail },
+      { label: 'Open GitHub (github.com/dragonojas)', tag: 'Social', action: () => window.open('https://github.com/dragonojas', '_blank', 'noopener,noreferrer') },
+      { label: 'Toggle Theme', tag: 'Theme', action: toggleTheme },
+      { label: 'Toggle Reduce Motion', tag: 'Accessibility', action: toggleReduceMotion },
+    ];
+    let activeCmdIdx = 0;
+
+    function openCommandPalette() {
+      const m = document.getElementById('cmdModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      const input = document.getElementById('cmdInput');
+      input.value = '';
+      activeCmdIdx = 0;
+      renderCommands();
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function renderCommands() {
+      const q = document.getElementById('cmdInput').value.toLowerCase().trim();
+      const all = [
+        ...baseCommands,
+        ...projects.map((p) => ({
+          label: `Project: ${p.name} (${p.category})`,
+          tag: 'Project',
+          action: () => openProjectModal(p.id),
+        })),
+      ];
+      const filtered = all.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
+      window._activeCmds = filtered;
+      if (activeCmdIdx >= filtered.length) activeCmdIdx = Math.max(0, filtered.length - 1);
+      document.getElementById('cmdList').innerHTML = filtered.length
+        ? filtered.map((c, i) => `
+            <button onclick="runCommand(${i})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-left text-xs font-mono transition-colors ${i === activeCmdIdx ? 'bg-white/10' : 'hover:bg-white/5'}">
+              <span>${c.label}</span>
+              <span class="text-[10px] text-dim">${c.tag}</span>
+            </button>
+          `).join('')
+        : `<p class="text-xs text-dim text-center py-6 font-mono">No matching commands</p>`;
+    }
+
+    function runCommand(idx) {
+      closeModal('cmdModal');
+      if (window._activeCmds && window._activeCmds[idx]) window._activeCmds[idx].action();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
+      if (e.key === 'Escape') { ['cmdModal', 'projectModal'].forEach(closeModal); return; }
+      const cmdModal = document.getElementById('cmdModal');
+      if (cmdModal && !cmdModal.classList.contains('hidden') && window._activeCmds?.length) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); activeCmdIdx = (activeCmdIdx + 1) % window._activeCmds.length; renderCommands(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); activeCmdIdx = (activeCmdIdx - 1 + window._activeCmds.length) % window._activeCmds.length; renderCommands(); }
+        else if (e.key === 'Enter') { e.preventDefault(); runCommand(activeCmdIdx); }
+      }
+    });
+
+    /* Scrollspy */
+    const navSections = ['hero', 'about', 'projects', 'skills', 'journey', 'contact'];
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 180;
+      let current = navSections[0];
+      for (const id of navSections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) current = id;
+      }
+      document.querySelectorAll('#topNavLinks a[data-nav-section]').forEach((a) => {
+        const active = a.getAttribute('data-nav-section') === current;
+        a.classList.toggle('border-current', active);
+        a.classList.toggle('border-transparent', !active);
+      });
+      document.querySelectorAll('#chapterRail a[data-rail]').forEach((a) => {
+        a.classList.toggle('is-active', a.getAttribute('data-rail') === current);
+      });
+    }, { passive: true });
+
+    /* Split-Door + Scroll-Driven Left-to-Right Projects */
+    function openDoorSmoothly() {
+      const spacer = document.getElementById('doorSpacer');
+      window.scrollTo({ top: spacer ? spacer.offsetHeight : 420, behavior: 'smooth' });
+    }
+
+    function updateScrollDrivenEffects() {
+      const scrollY = window.scrollY;
+      const spacer = document.getElementById('doorSpacer');
+      const gate = document.getElementById('doorGate');
+      const doorLeft = document.getElementById('doorLeft');
+      const doorRight = document.getElementById('doorRight');
+      const doorSeal = document.getElementById('doorSeal');
+      const navbar = document.getElementById('mainNavbar');
+      const rail = document.getElementById('chapterRail');
+
+      if (spacer && gate && doorLeft && doorRight && doorSeal && navbar) {
+        const scrollable = Math.max(1, spacer.offsetHeight);
+        const p = Math.min(1, Math.max(0, scrollY / scrollable));
+        const eased = 1 - Math.pow(1 - p, 2.2);
+
+        doorLeft.style.transform = `translate3d(${-eased * 105}%, 0, 0)`;
+        doorRight.style.transform = `translate3d(${eased * 105}%, 0, 0)`;
+        doorSeal.style.opacity = Math.max(0, 1 - p * 1.65);
+        doorSeal.style.transform = `scale(${1 + eased * 0.1})`;
+
+        gate.style.pointerEvents = p >= 0.96 ? 'none' : 'auto';
+        gate.style.visibility = p >= 0.96 ? 'hidden' : 'visible';
+
+        const showNav = p > 0.35;
+        navbar.classList.toggle('opacity-0', !showNav);
+        navbar.classList.toggle('pointer-events-none', !showNav);
+        navbar.classList.toggle('opacity-100', showNav);
+        navbar.classList.toggle('pointer-events-auto', showNav);
+        if (rail) {
+          rail.classList.toggle('opacity-0', !showNav);
+          rail.classList.toggle('pointer-events-none', !showNav);
+          rail.classList.toggle('opacity-100', showNav);
+          rail.classList.toggle('pointer-events-auto', showNav);
+        }
+      }
+
+      if (!gridMode) {
+        const projSection = document.getElementById('projects');
+        const track = document.getElementById('projectsTrack');
+        const viewport = document.getElementById('projectsViewport');
+        if (projSection && track && viewport) {
+          const rect = projSection.getBoundingClientRect();
+          const totalScrollable = Math.max(1, projSection.offsetHeight - window.innerHeight);
+          const prog = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+          const maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
+          track.style.transform = `translate3d(${-maxShift * (1 - prog)}px, 0, 0)`;
+
+          const activeIdx = Math.min(projects.length, Math.max(1, Math.round(prog * (projects.length - 1)) + 1));
+          const counter = document.getElementById('projSlideCounter');
+          const bar = document.getElementById('projSlideBar');
+          if (counter) counter.textContent = `0${activeIdx} / 0${projects.length}`;
+          if (bar) bar.style.width = `${Math.max(20, prog * 100)}%`;
+        }
+      }
+
+      // Scroll-drawn Gemini Blue Timeline Line
+      const tlRail = document.getElementById('timelineRail');
+      const tlProg = document.getElementById('timelineProgress');
+      if (tlRail && tlProg) {
+        const r = tlRail.getBoundingClientRect();
+        const mid = window.innerHeight * 0.65;
+        const pct = Math.min(100, Math.max(0, ((mid - r.top) / Math.max(1, r.height)) * 100));
+        tlProg.style.height = `${pct}%`;
+      }
+    }
+
+    let scrollRafPending = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        requestAnimationFrame(() => {
+          updateScrollDrivenEffects();
+          scrollRafPending = false;
+        });
+      }
+    }, { passive: true });
+
+    function initSplitText() {
+      document.querySelectorAll('.split-reveal').forEach((heading) => {
+        let wordIndex = 0;
+        const nodes = Array.from(heading.childNodes);
+        heading.innerHTML = '';
+        nodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            node.textContent.split(/(\s+)/).forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) heading.appendChild(document.createTextNode(part));
+              else {
+                const wrap = document.createElement('span');
+                wrap.className = 'split-word-wrap';
+                const inner = document.createElement('span');
+                inner.className = 'split-word';
+                inner.style.setProperty('--word-i', wordIndex++);
+                inner.textContent = part;
+                wrap.appendChild(inner);
+                heading.appendChild(wrap);
+              }
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const wrap = document.createElement('span');
+            wrap.className = 'split-word-wrap';
+            const clone = node.cloneNode(true);
+            clone.classList.add('split-word');
+            clone.style.setProperty('--word-i', wordIndex++);
+            wrap.appendChild(clone);
+            heading.appendChild(wrap);
+          }
+        });
+      });
+    }
+
+    /* Gemini OLED Neural Constellation Canvas + Ambient Cursor Glow */
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let dust = [];
+    let arcAngle = 0;
+    let parallaxX = 0, parallaxY = 0;
+    let targetPX = 0, targetPY = 0;
+    let mouseHeroX = -9999, mouseHeroY = -9999;
+
+    window.addEventListener('mousemove', (e) => {
+      if (reduceMotion) return;
+      targetPX = (e.clientX / window.innerWidth - 0.5) * 26;
+      targetPY = (e.clientY / window.innerHeight - 0.5) * 16;
+      if (canvas) {
+        const rect = canvas.getBoundingClientRect();
+        mouseHeroX = e.clientX - rect.left;
+        mouseHeroY = e.clientY - rect.top;
+      }
+    });
+
+    function resizeCanvas() {
+      if (!canvas || !ctx) return;
+      const parent = canvas.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = parent.clientWidth * dpr;
+      canvas.height = parent.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dust = Array.from({ length: 70 }, () => ({
+        x: Math.random() * parent.clientWidth,
+        y: Math.random() * parent.clientHeight,
+        r: Math.random() * 1.3 + 0.4,
+        a: Math.random() * 0.45 + 0.12,
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: Math.random() * 0.14 + 0.04,
+        depth: Math.random() * 0.8 + 0.2,
+      }));
+    }
+
+    function drawSpaceCanvas() {
+      if (!canvas || !ctx) return;
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!reduceMotion) {
+        parallaxX += (targetPX - parallaxX) * 0.05;
+        parallaxY += (targetPY - parallaxY) * 0.05;
+        arcAngle += 0.004;
+      }
+
+      const warmRGB = isDark ? '246, 242, 234' : '10, 10, 10';
+      const blueRGB = '96, 165, 250';
+      const coords = [];
+
+      dust.forEach((p, idx) => {
+        if (!reduceMotion) {
+          p.x += p.vx;
+          p.y -= p.vy;
+          if (p.y < -5) p.y = h + 5;
+          if (p.x < -5) p.x = w + 5;
+          if (p.x > w + 5) p.x = -5;
+        }
+        const px = p.x + parallaxX * p.depth;
+        const py = p.y + parallaxY * p.depth;
+        coords.push({ x: px, y: py });
+
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = idx % 3 === 0
+          ? `rgba(${blueRGB}, ${isDark ? p.a * 1.15 : p.a * 0.45})`
+          : `rgba(${warmRGB}, ${isDark ? p.a : p.a * 0.25})`;
+        ctx.fill();
+
+        // Neural link to mouse cursor
+        if (!reduceMotion && mouseHeroY > 0 && mouseHeroY < h) {
+          const dm = Math.hypot(px - mouseHeroX, py - mouseHeroY);
+          if (dm < 130) {
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(mouseHeroX, mouseHeroY);
+            ctx.strokeStyle = `rgba(${blueRGB}, ${(1 - dm / 130) * 0.24})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      });
+
+      // Faint neural links between nearby stars
+      if (!reduceMotion) {
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = i + 1; j < coords.length; j++) {
+            const d = Math.hypot(coords[i].x - coords[j].x, coords[i].y - coords[j].y);
+            if (d < 95) {
+              ctx.beginPath();
+              ctx.moveTo(coords[i].x, coords[i].y);
+              ctx.lineTo(coords[j].x, coords[j].y);
+              ctx.strokeStyle = `rgba(${blueRGB}, ${(1 - d / 95) * 0.09})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      const cx = w / 2 + parallaxX * 0.35;
+      const cy = h * 0.92 + parallaxY * 0.35;
+      const rx = Math.min(w * 0.65, 760);
+      const ry = rx * 0.5;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.12, Math.PI * 1.88);
+      const grad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
+      grad.addColorStop(0, `rgba(${blueRGB}, 0)`);
+      grad.addColorStop(0.35, `rgba(${blueRGB}, ${isDark ? 0.32 : 0.16})`);
+      grad.addColorStop(0.5, `rgba(${warmRGB}, ${isDark ? 0.52 : 0.22})`);
+      grad.addColorStop(0.65, `rgba(${blueRGB}, ${isDark ? 0.32 : 0.16})`);
+      grad.addColorStop(1, `rgba(${blueRGB}, 0)`);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      const theta = Math.PI * 1.15 + ((Math.sin(arcAngle) + 1) / 2) * (Math.PI * 0.7);
+      const px = cx + Math.cos(theta) * rx;
+      const py = cy + Math.sin(theta) * ry;
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, 28);
+      glow.addColorStop(0, `rgba(${blueRGB}, ${isDark ? 0.85 : 0.45})`);
+      glow.addColorStop(1, `rgba(${blueRGB}, 0)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(px, py, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      requestAnimationFrame(drawSpaceCanvas);
+    }
+
+    const cursorGlow = document.getElementById('cursorGlow');
+    let glowX = window.innerWidth / 2, glowY = window.innerHeight / 2;
+    let targetGlowX = glowX, targetGlowY = glowY;
+    window.addEventListener('mousemove', (e) => {
+      if (reduceMotion || !cursorGlow) return;
+      targetGlowX = e.clientX;
+      targetGlowY = e.clientY;
+      cursorGlow.style.opacity = '1';
+    });
+    function animateCursorGlow() {
+      if (cursorGlow && !reduceMotion) {
+        glowX += (targetGlowX - glowX) * 0.12;
+        glowY += (targetGlowY - glowY) * 0.12;
+        cursorGlow.style.left = `${glowX}px`;
+        cursorGlow.style.top = `${glowY}px`;
+      }
+      requestAnimationFrame(animateCursorGlow);
+    }
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      drawSpaceCanvas();
+      animateCursorGlow();
+      initSplitText();
+      renderProjects();
+      renderSkills();
+      updateScrollDrivenEffects();
+      setTimeout(tickNameWriter, 1400);
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        updateScrollDrivenEffects();
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+
+</html>
